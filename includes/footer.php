@@ -13,7 +13,6 @@
                     <div class="footer-socials d-flex gap-3 mt-4 position-relative z-2">
                         <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
                         <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                        <a href="#" class="social-link" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
                         <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
                     </div>
                 </div>
@@ -51,8 +50,8 @@
                         <i class="bi bi-arrow-right-circle fs-5" style="font-weight: 200;"></i> Say Hello
                     </h5>
                     <ul class="list-unstyled footer-contact text-light-gray mb-0 d-flex flex-column gap-3">
-                        <li class="d-flex align-items-start gap-2">
-                            <i class="bi bi-envelope mt-1 text-white"></i>
+                        <li class="d-flex align-items-center gap-2">
+                            <i class="bi bi-envelope text-white"></i>
                             <a href="mailto:info@careygo.in">info@careygo.in</a>
                         </li>
                         <li class="d-flex align-items-start gap-2">
@@ -63,8 +62,8 @@
                             <i class="bi bi-geo-alt mt-1 text-white"></i>
                             <span class="d-inline-block"><strong>Maharashtra:</strong> CAREYGO : 11D, Media Park Society, B.T. Kawade Road, Ghorpadigaon, Pune - 411001.</span>
                         </li>
-                        <li class="d-flex align-items-start gap-2">
-                            <i class="bi bi-telephone mt-1 text-white"></i>
+                        <li class="d-flex align-items-center gap-2">
+                            <i class="bi bi-telephone text-white"></i>
                             <a href="tel:6355837347">63558 37347</a>
                         </li>
                     </ul>
