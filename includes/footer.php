@@ -27,8 +27,8 @@
                         <li><a href="index.php">Home</a></li>
                         <li><a href="index.php#about-us">About Us</a></li>
                         <li><a href="index.php#services">Services</a></li>
-                        <li><a href="network.php">Our Network</a></li>
-                        <li><a href="blog">Blogs</a></li>
+                        <li><a href="b2b-logistics.php">B2B Logistics</a></li>
+                        <li><a href="network.php">Locations</a></li>
                         <li><a href="index.php#contact-us">Contact Us</a></li>
                     </ul>
                 </div>
@@ -57,11 +57,15 @@
                         </li>
                         <li class="d-flex align-items-start gap-2">
                             <i class="bi bi-geo-alt mt-1 text-white"></i>
-                            <span class="d-inline-block">250 Main Street, 2nd Floor. USA</span>
+                            <span class="d-inline-block"><strong>Gujarat:</strong> CAREYGO : A/98, Shree Lal Duplex, Saiyad Vasna Road, Diwalipura, Vadodara - 390007.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="bi bi-geo-alt mt-1 text-white"></i>
+                            <span class="d-inline-block"><strong>Maharashtra:</strong> CAREYGO : 11D, Media Park Society, B.T. Kawade Road, Ghorpadigaon, Pune - 411001.</span>
                         </li>
                         <li class="d-flex align-items-start gap-2">
                             <i class="bi bi-telephone mt-1 text-white"></i>
-                            <a href="tel:9850296178">98502 96178</a>
+                            <a href="tel:6355837347">63558 37347</a>
                         </li>
                     </ul>
                 </div>
@@ -73,8 +77,8 @@
             <div class="footer-row">
                 <a href="index.php#about-us">About Us</a> <span class="sep">|</span>
                 <a href="index.php#services">Services</a> <span class="sep">|</span>
-                <a href="network.php">Our Network</a> <span class="sep">|</span>
-                <a href="blog">Blog</a> <span class="sep">|</span>
+                <a href="b2b-logistics.php">B2B</a> <span class="sep">|</span>
+                <a href="network.php">Locations</a> <span class="sep">|</span>
                 <a href="index.php#contact-us">Contact</a>
             </div>
             <div class="footer-row">

@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Pan-India Logistics Network | Careygo';
 $metaDescription = "Careygo's pan-India logistics network and corporate offices.";
-$pageAdditionalStyles = ['css/network.css?v=' . (@filemtime(__DIR__ . '/css/network.css') ?: time())];
+$pageAdditionalStyles = ['css/network.css?v=' . time()];
 require_once __DIR__ . '/includes/header.php';
 ?>
 <main class="network-page">

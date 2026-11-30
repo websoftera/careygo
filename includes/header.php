@@ -133,13 +133,11 @@ try {
             <div class="row align-items-center">
                 <div class="col-md-8 d-flex gap-4 top-info">
                     <a href="mailto:info@careygo.in"><i class="bi bi-envelope-fill"></i> info@careygo.in</a>
-                    <span class="d-none d-lg-flex"><i class="bi bi-geo-alt-fill"></i> 250 Main Street, 2nd Floor, USA</span>
-                    <a href="tel:9850296178"><i class="bi bi-telephone-fill"></i> 98502 96178</a>
+                    <a href="tel:6355837347"><i class="bi bi-telephone-fill"></i> 63558 37347</a>
                 </div>
                 <div class="col-md-4 d-flex justify-content-end gap-2 social-icons">
                     <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
                     <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
                     <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
                 </div>
             </div>
@@ -186,7 +184,7 @@ try {
                         <a class="nav-link" href="index.php#services">SERVICES</a>
                     </li>
                     <li class="nav-item px-1 px-xl-2">
-                        <a class="nav-link <?= in_array($_currentPage, ['blog.php', 'blog-detail.php'], true) ? 'active' : '' ?>" href="blog">BLOG</a>
+                        <a class="nav-link <?= $_currentPage === 'b2b-logistics.php' ? 'active' : '' ?>" href="b2b-logistics.php">B2B</a>
                     </li>
                     <li class="nav-item px-1 px-xl-2">
                         <a class="nav-link <?= $_currentPage === 'public-tracking.php' ? 'active' : '' ?>" href="public-tracking.php">TRACKING</a>
@@ -196,6 +194,9 @@ try {
                     </li>
                     <li class="nav-item px-1 px-xl-2">
                         <a class="nav-link <?= $_currentPage === 'rate-calculator.php' ? 'active' : '' ?>" href="rate-calculator.php">RATE CALCULATOR</a>
+                    </li>
+                    <li class="nav-item px-1 px-xl-2">
+                        <a class="nav-link <?= $_currentPage === 'network.php' ? 'active' : '' ?>" href="network.php">LOCATIONS</a>
                     </li>
                     <li class="nav-item px-1 px-xl-2">
                         <a class="nav-link" href="index.php#contact-us">CONTACT US</a>
