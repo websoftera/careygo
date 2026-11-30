@@ -1,0 +1,57 @@
+:root { --network-blue: #302b91; --ink: #18181d; }
+* { box-sizing: border-box; }
+body { background: #fff; color: var(--ink); }
+.network-page { background: linear-gradient(112deg, #e2e9f8 0%, #f7f8fc 52%, #fff 100%); }
+.network-directory { width: 100%; max-width: 1280px; margin: 0 auto; padding: 54px clamp(32px, 7.8vw, 100px) 58px; }
+.network-intro { text-align: center; }
+.network-intro h1, .region h2, .corporate-offices h2 { margin: 0; color: var(--network-blue); font-weight: 700; }
+.network-intro h1 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.9px; line-height: 1.2; }
+.network-intro p { margin: 10px 0 55px; font-size: clamp(15px, 1.85vw, 24px); font-weight: 500; line-height: 1.42; }
+
+.network-layout { position: relative; display: grid; grid-template-columns: 345px 545px; grid-template-rows: 430px 285px; justify-content: start; column-gap: 190px; row-gap: 52px; }
+.india-map { position: absolute; z-index: 0; width: min(50vw, 620px); height: min(50vw, 620px); object-fit: contain; top: 104px; left: 50%; transform: translateX(-50%); opacity: .72; mix-blend-mode: multiply; pointer-events: none; }
+.region { position: relative; z-index: 1; min-width: 0; }
+.region h2, .corporate-offices h2 { position: relative; width: 100%; padding-bottom: 7px; border-bottom: 2px solid #55565a; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.1; letter-spacing: -.4px; }
+.region h2::after, .corporate-offices h2::after { content: ""; position: absolute; right: -5px; bottom: -6px; width: 10px; height: 10px; border-radius: 50%; background: #505158; }
+.city-list { display: grid; margin: 11px 0 0; font-size: clamp(13px, 1.3vw, 17px); line-height: 1.75; font-weight: 500; }
+.city-list ul { margin: 0; padding: 0; list-style: none; }
+.city-list.two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.city-list.four-columns { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; }
+.city-list li { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+.city-list li::before { content: "\f3e7"; flex: 0 0 auto; color: #15161b; font-family: "bootstrap-icons"; font-size: 9px; line-height: 1; }
+.region-west { grid-area: 1 / 1; }
+.region-north { grid-area: 1 / 2; }
+.region-south { grid-area: 2 / 1; }
+.region-east { grid-area: 2 / 2; margin-top: 0; margin-left: auto; padding-left: 0; width: 300px; }
+.corporate-offices { margin: 35px 3px 0; }
+.corporate-offices h2 { width: max-content; min-width: 315px; white-space: nowrap; }
+.corporate-offices p { display: block; width: max-content; min-width: 100%; margin: 12px 0 0; font-size: clamp(14px, 1.15vw, 16px); font-weight: 600; line-height: 1.35; white-space: nowrap !important; overflow-wrap: normal !important; word-break: normal !important; }
+.corporate-offices strong { color: var(--network-blue); font-weight: 700; }
+
+@media (max-width: 650px) {
+    .network-directory { padding: 24px 22px 30px; }
+    .network-intro h1 { font-size: clamp(20px, 6vw, 26px); }
+    .network-intro p { margin-bottom: 28px; font-size: 13px; }
+    .desktop-break { display: none; }
+    .network-layout { display: flex; flex-direction: column; gap: 27px; }
+    .india-map { position: relative; order: -1; width: min(100%, 360px); height: 310px; top: auto; left: auto; align-self: center; transform: none; margin: -32px 0 -13px; }
+    .region-east { padding-left: 0; width: 100%; }
+    .region h2, .corporate-offices h2 { font-size: 18px; }
+    .city-list { font-size: 11px; line-height: 1.8; }
+    .city-list.four-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+    .corporate-offices { margin: 35px 0 0; }
+    .corporate-offices p { font-size: 13px; white-space: nowrap !important; }
+}
+
+@media (min-width: 651px) and (max-width: 1050px) {
+    .network-directory { padding: 42px 42px 48px; }
+    .network-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); grid-template-rows: 330px 235px; column-gap: 95px; row-gap: 38px; }
+    .india-map { width: 500px; height: 500px; top: 78px; left: 50%; }
+    .region-east { width: calc(100% - 115px); padding-left: 0; }
+}
+
+@media (max-width: 360px) {
+    .network-directory { padding-inline: 16px; }
+    .city-list.two-columns { column-gap: 5px; }
+    .city-list.three-columns { column-gap: 3px; font-size: 9.5px; }
+}

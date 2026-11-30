@@ -49,10 +49,32 @@ function cgo_database_env(string $key, string $default): string
     return $default;
 }
 
-define('DB_HOST', cgo_database_env('CGO_DB_HOST', 'localhost'));
-define('DB_USER', cgo_database_env('CGO_DB_USER', 'root'));
-define('DB_PASS', cgo_database_env('CGO_DB_PASS', ''));
-define('DB_NAME', cgo_database_env('CGO_DB_NAME', 'careygo'));
+/**
+ * Use the XAMPP database automatically for localhost requests. Every other
+ * host uses the production values kept in .env, so deployments need no edits.
+ */
+function cgo_is_localhost(): bool
+{
+    $host = strtolower(trim((string) ($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? '')));
+    $host = trim($host, '[]');
+    if ($host !== '::1') {
+        $host = explode(':', $host, 2)[0];
+    }
+
+    return in_array($host, ['localhost', '127.0.0.1', '::1'], true);
+}
+
+if (cgo_is_localhost()) {
+    define('DB_HOST', 'localhost');
+    define('DB_USER', 'root');
+    define('DB_PASS', '');
+    define('DB_NAME', 'careygo');
+} else {
+    define('DB_HOST', cgo_database_env('CGO_DB_HOST', 'localhost'));
+    define('DB_USER', cgo_database_env('CGO_DB_USER', 'root'));
+    define('DB_PASS', cgo_database_env('CGO_DB_PASS', ''));
+    define('DB_NAME', cgo_database_env('CGO_DB_NAME', 'careygo'));
+}
 
 try {
     $pdo = new PDO(
