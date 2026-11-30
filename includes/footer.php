@@ -27,7 +27,7 @@
                         <li><a href="index.php">Home</a></li>
                         <li><a href="index.php#about-us">About Us</a></li>
                         <li><a href="index.php#services">Services</a></li>
-                        <li><a href="index.php#our-network">Our Network</a></li>
+                        <li><a href="network.php">Our Network</a></li>
                         <li><a href="blog">Blogs</a></li>
                         <li><a href="index.php#contact-us">Contact Us</a></li>
                     </ul>
@@ -73,7 +73,7 @@
             <div class="footer-row">
                 <a href="index.php#about-us">About Us</a> <span class="sep">|</span>
                 <a href="index.php#services">Services</a> <span class="sep">|</span>
-                <a href="index.php#our-network">Our Network</a> <span class="sep">|</span>
+                <a href="network.php">Our Network</a> <span class="sep">|</span>
                 <a href="blog">Blog</a> <span class="sep">|</span>
                 <a href="index.php#contact-us">Contact</a>
             </div>

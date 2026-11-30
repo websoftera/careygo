@@ -44,10 +44,11 @@ $_siteSearchItems = [
     ['title' => 'Home', 'category' => 'Page', 'url' => 'index.php', 'text' => 'home careygo logistics cargo delivery transport'],
     ['title' => 'About Us', 'category' => 'Page', 'url' => 'index.php#about-us', 'text' => 'about careygo delivery services efficiency logistics partner'],
     ['title' => 'Services', 'category' => 'Page', 'url' => 'index.php#services', 'text' => 'services business verticals domestic courier ecommerce b2b online sellers express cod international packing'],
-    ['title' => 'Our Network', 'category' => 'Page', 'url' => 'index.php#our-network', 'text' => 'network value proposition moneyback on time secure handling call pickup'],
+    ['title' => 'Our Network', 'category' => 'Page', 'url' => 'network.php', 'text' => 'network regions offices logistics partners franchise associates India'],
     ['title' => 'Contact Us', 'category' => 'Page', 'url' => 'index.php#contact-us', 'text' => 'contact phone email shipment details support connect with us'],
     ['title' => 'Tracking', 'category' => 'Page', 'url' => 'public-tracking.php', 'text' => 'track shipment tracking number package status delivery'],
     ['title' => 'Rate Calculator', 'category' => 'Page', 'url' => 'rate-calculator.php', 'text' => 'rate calculator courier price estimate pincode weight charges'],
+    ['title' => 'B2B Logistics Solutions', 'category' => 'Service', 'url' => 'b2b-logistics.php', 'text' => 'B2B logistics industrial cargo air freight engineering manufacturing commercial shipments'],
     ['title' => 'Domestic Courier', 'category' => 'Service', 'url' => 'index.php#services', 'text' => 'domestic courier india secure handling tracking delivery'],
     ['title' => 'International Courier', 'category' => 'Service', 'url' => 'index.php#services', 'text' => 'international courier worldwide shipping customs safe transit timely delivery'],
     ['title' => 'Premium Express Service', 'category' => 'Service', 'url' => 'index.php#services', 'text' => 'premium express priority urgent valuable time sensitive delivery'],
@@ -119,6 +120,9 @@ try {
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css?v=<?= (int) $_styleVersion ?>">
+    <?php foreach (($pageAdditionalStyles ?? []) as $_additionalStyle): ?>
+    <link rel="stylesheet" href="<?= htmlspecialchars($_additionalStyle) ?>">
+    <?php endforeach; ?>
 </head>
 
 <body>
