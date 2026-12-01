@@ -401,12 +401,12 @@ require_once 'includes/header.php';
         ],
         [
             'title' => 'Last Mile Delivery',
-            'description' => 'Reliable and efficient last-mile delivery solutions, ensuring shipments reach customers safely and on time. We provide seamless doorstep delivery with real-time tracking and professional handling, creating a smooth and satisfying delivery experience.',
+            'description' => 'Ensuring seamless last-mile deliveries through real-time tracking and secure handling.',
             'image' => 'assets/images/last-mile-delivery.webp',
         ],
         [
             'title' => 'Complete Packaging Solutions',
-            'description' => 'Professional packing solutions ensuring safe, secure, and damage-free transportation.',
+            'description' => 'Professional packaging solutions ensuring safe, secure, and damage-free transportation.',
             'image' => 'assets/images/Packaging Solutions.jpg',
         ],
     ];
