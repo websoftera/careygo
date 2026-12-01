@@ -3705,10 +3705,20 @@ ul {
     }
 }
 
+/* Home navigation for standalone pages */
+.home-page-actions { display: flex; justify-content: flex-end; margin: -8px 0 18px; }
+.home-page-action { align-items: center; background: #fff; border: 1.5px solid #e4e7f0; border-radius: 10px; color: #001A93; display: inline-flex; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; gap: 6px; min-height: 38px; padding: 8px 14px; text-decoration: none; }
+.home-page-action:hover, .home-page-action:focus { background: #001A93; border-color: #001A93; color: #fff; }
+@media (max-width: 767.98px) {
+    .home-page-actions { display: block; margin-top: -4px; }
+    .home-page-action { justify-content: center; width: 100%; }
+}
+
 /* Mobile about section: match Services heading and spacing rhythm */
 @media (max-width: 767.98px) {
     .about-section {
-        padding: 0 !important;
+        /* Keep the card clear of the preceding banner on small screens. */
+        padding: 24px 0 28px !important;
         margin-top: 0 !important;
         margin-bottom: 0 !important;
         background-color: #f2f5f9;
@@ -3749,7 +3759,7 @@ ul {
         object-fit: cover;
         border-radius: 8px 8px 0 0 !important;
         display: block;
-        margin-bottom: -1px !important;
+        margin-bottom: 0 !important;
     }
 
     .about-section .col-lg-6:last-child .p-4,
@@ -3774,8 +3784,8 @@ ul {
 
     .about-heading {
         text-align: left !important;
-        font-size: 20px !important;
-        line-height: 1.2 !important;
+        font-size: 18px !important;
+        line-height: 1.25 !important;
         letter-spacing: -0.5px !important;
         margin: 0 0 5px !important;
         white-space: normal !important;
