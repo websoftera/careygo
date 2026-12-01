@@ -15,6 +15,12 @@ if ($user) {
     header('Location: customer/pending.php'); exit;
 }
 $isAuthModal = isset($_GET['modal']) && $_GET['modal'] === '1';
+$pageTitle = 'Login — Careygo Logistics';
+if (!$isAuthModal) {
+    $bodyClass = 'login-page';
+    $pageAdditionalStyles = ['css/auth.css?v=' . (@filemtime(__DIR__ . '/css/auth.css') ?: time())];
+    require __DIR__ . '/includes/header.php';
+} else {
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -29,8 +35,9 @@ $isAuthModal = isset($_GET['modal']) && $_GET['modal'] === '1';
     <link rel="stylesheet" href="css/auth.css?v=<?= @filemtime(__DIR__ . '/css/auth.css') ?: time() ?>">
 </head>
 <body class="auth-body<?= $isAuthModal ? ' auth-modal-page' : '' ?>">
+<?php } ?>
 
-    <div class="auth-wrapper">
+    <div class="auth-wrapper<?= $isAuthModal ? '' : ' auth-standalone' ?>">
         <!-- Left Panel -->
         <div class="auth-panel-left d-none d-lg-flex">
             <div class="auth-panel-overlay"></div>
@@ -60,6 +67,8 @@ $isAuthModal = isset($_GET['modal']) && $_GET['modal'] === '1';
 
                 <h3 class="auth-form-title">Sign In</h3>
                 <p class="auth-form-subtitle">Enter your credentials to access your account.</p>
+
+                <div class="home-page-actions"><a href="index.php" target="_top" class="home-page-action"><i class="bi bi-house-door"></i> Back to Home</a></div>
 
                 <div id="alert-box" class="alert d-none" role="alert"></div>
 
@@ -102,16 +111,13 @@ $isAuthModal = isset($_GET['modal']) && $_GET['modal'] === '1';
 
                 <a href="register.php<?= $isAuthModal ? '?modal=1' : '' ?>" class="btn auth-alt-btn w-100">Create an Account</a>
 
-                <p class="auth-back-link text-center mt-4">
-                    <a href="index.php"><i class="bi bi-arrow-left me-1"></i>Back to Homepage</a>
-                </p>
             </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/login.js"></script>
     <?php if ($isAuthModal): ?>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         (function () {
             function sendHeight() {
@@ -129,6 +135,8 @@ $isAuthModal = isset($_GET['modal']) && $_GET['modal'] === '1';
             setTimeout(sendHeight, 150);
         })();
     </script>
-    <?php endif; ?>
 </body>
 </html>
+    <?php else: ?>
+    <?php require __DIR__ . '/includes/footer.php'; ?>
+    <?php endif; ?>

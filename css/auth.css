@@ -18,6 +18,16 @@
     min-height: 100vh;
 }
 
+/* The standalone login sits between the shared header and footer. */
+.login-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.login-page .auth-standalone { flex: 1 0 auto; }
+.auth-wrapper.auth-standalone { min-height: 0; }
+.auth-standalone .auth-panel-right { padding: 32px 24px; }
+.auth-standalone .auth-panel-content { padding-top: 32px; padding-bottom: 32px; }
+@media (max-width: 767.98px) {
+    .login-page .footer-section .container { margin-bottom: 0 !important; }
+}
+
 /* ===== LEFT PANEL ===== */
 .auth-panel-left {
     width: 45%;

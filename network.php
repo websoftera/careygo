@@ -10,6 +10,7 @@ require_once __DIR__ . '/includes/header.php';
                 <h1 id="network-title">Pan-India Logistics Network</h1>
                 <p>Supported by our network of logistics partners and franchise associates<br class="desktop-break"> across major business destinations in India</p>
             </header>
+            <div class="home-page-actions"><a href="index.php" class="home-page-action"><i class="bi bi-house-door"></i> Back to Home</a></div>
 
             <div class="network-layout">
                 <img class="india-map" src="assets/images/india-network-map.webp" alt="Outline map of India">

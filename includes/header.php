@@ -126,7 +126,7 @@ try {
     <?php endforeach; ?>
 </head>
 
-<body>
+<body<?= !empty($bodyClass) ? ' class="' . htmlspecialchars($bodyClass, ENT_QUOTES, 'UTF-8') . '"' : '' ?>>
 
     <!-- ===== TOP BAR ===== -->
     <div class="top-bar py-2">
