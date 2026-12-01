@@ -17,14 +17,9 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="public-tool-heading">
                     <span class="public-tool-icon"><i class="bi bi-calculator-fill"></i></span>
                     <div>
-                        <h1>Rate Calculator</h1>
+                        <div class="page-title-row"><h1>Rate Calculator</h1><a href="index.php" class="home-page-action"><i class="bi bi-house-door"></i> Back to Home</a></div>
                         <p>Get a quick courier rate estimate without signing in.</p>
                     </div>
-                </div>
-                <div class="public-tool-actions" aria-label="Page actions">
-                    <a href="index.php" class="public-tool-action">
-                        <i class="bi bi-house-door"></i> Back to Home
-                    </a>
                 </div>
 
                 <div class="rate-card">

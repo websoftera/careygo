@@ -58,6 +58,7 @@ if (!$isAuthModal) {
         <!-- Right Panel: Form -->
         <div class="auth-panel-right">
             <div class="auth-form-wrap">
+                <div class="auth-mobile-home d-lg-none"><a href="index.php" target="_top" class="home-page-action"><i class="bi bi-house-door"></i> Back to Home</a></div>
                 <!-- Mobile Logo -->
                 <div class="text-center d-lg-none mb-4">
                     <a href="index.php">
@@ -65,10 +66,9 @@ if (!$isAuthModal) {
                     </a>
                 </div>
 
-                <h3 class="auth-form-title">Sign In</h3>
+                <div class="page-title-row auth-login-title-row"><h3 class="auth-form-title">Sign In</h3><a href="index.php" target="_top" class="home-page-action d-none d-lg-inline-flex"><i class="bi bi-house-door"></i> Back to Home</a></div>
                 <p class="auth-form-subtitle">Enter your credentials to access your account.</p>
 
-                <div class="home-page-actions"><a href="index.php" target="_top" class="home-page-action"><i class="bi bi-house-door"></i> Back to Home</a></div>
 
                 <div id="alert-box" class="alert d-none" role="alert"></div>
 

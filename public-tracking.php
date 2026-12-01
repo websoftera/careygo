@@ -19,14 +19,9 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="public-tool-heading">
                     <span class="public-tool-icon"><i class="bi bi-geo-alt-fill"></i></span>
                     <div>
-                        <h1>Track Shipment</h1>
+                        <div class="page-title-row"><h1>Track Shipment</h1><a href="index.php" class="home-page-action"><i class="bi bi-house-door"></i> Back to Home</a></div>
                         <p>Enter your Careygo tracking number to view the latest shipment status.</p>
                     </div>
-                </div>
-                <div class="public-tool-actions" aria-label="Page actions">
-                    <a href="index.php" class="public-tool-action">
-                        <i class="bi bi-house-door"></i> Back to Home
-                    </a>
                 </div>
 
                 <form class="tracking-search-card" id="trackingSearchForm" autocomplete="off">
