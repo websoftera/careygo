@@ -3,23 +3,23 @@
 .b2b-shell { width: min(100%, 1280px); margin: 0 auto; padding: 46px clamp(24px, 5vw, 72px) 54px; }
 .b2b-hero { text-align: center; }
 .b2b-hero h1, .b2b-page h2 { margin: 0; color: var(--b2b-blue); font-family: 'Montserrat', sans-serif; font-weight: 700; }
-.b2b-hero h1 { font-size: clamp(26px, 2.55vw, 35px); text-transform: uppercase; letter-spacing: -.5px; }
-.b2b-hero p { margin: 12px 0 30px; font-size: clamp(16px, 1.55vw, 21px); font-weight: 600; line-height: 1.3; }
+.b2b-hero h1 { font-size: calc(clamp(26px, 2.55vw, 35px) - 2px); text-transform: uppercase; letter-spacing: -.5px; }
+.b2b-hero p { margin: 12px 0 30px; font-size: calc(clamp(16px, 1.55vw, 21px) - 2px); font-weight: 600; line-height: 1.3; }
 .b2b-intro { margin-bottom: 46px; }
-.b2b-intro h2 { font-size: clamp(18px, 1.85vw, 26px); }
-.b2b-intro p, .b2b-copy p { max-width: 100%; margin: 13px 0 0; font-size: clamp(15px, 1.25vw, 17px); font-weight: 400; line-height: 1.5; }
+.b2b-intro h2 { font-size: calc(clamp(18px, 1.85vw, 26px) - 2px); }
+.b2b-intro p, .b2b-copy p { max-width: 100%; margin: 13px 0 0; font-size: calc(clamp(15px, 1.25vw, 17px) - 2px); font-weight: 400; line-height: 1.5; }
 .b2b-solution-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .72fr); align-items: stretch; gap: clamp(28px, 5vw, 70px); margin-bottom: 46px; }
-.b2b-copy h2, .industries-card h2 { position: relative; display: inline-block; padding-bottom: 6px; border-bottom: 2px solid #363636; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.15; }
+.b2b-copy h2, .industries-card h2 { position: relative; display: inline-block; padding-bottom: 6px; border-bottom: 2px solid #363636; font-size: calc(clamp(17px, 1.7vw, 24px) - 2px); line-height: 1.15; }
 .b2b-copy h2::after, .industries-card h2::after { content: ''; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; border-radius: 50%; background: #424247; }
-.b2b-bullets { display: grid; gap: 3px; margin: 18px 0 0; padding: 0; list-style: none; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.45; }
+.b2b-bullets { display: grid; gap: 3px; margin: 18px 0 0; padding: 0; list-style: none; font-size: calc(clamp(15px, 1.25vw, 17px) - 2px); line-height: 1.45; }
 .b2b-bullets li { position: relative; padding-left: 22px; }
 .b2b-bullets li::before { content: ''; position: absolute; left: 0; top: .35em; width: 12px; height: 12px; border: 1.5px solid #101015; border-radius: 50%; background: radial-gradient(circle, #101015 0 2px, transparent 2.4px); }
 .b2b-feature-image { width: 100%; height: 100%; min-height: 100%; object-fit: cover; border-radius: 34px; box-shadow: 0 8px 18px rgba(22, 29, 72, .12); }
 .industries-card { margin: 5px 0 52px; padding: 22px; border-radius: 24px; background: rgba(255, 255, 255, .94); box-shadow: 0 9px 20px rgba(29, 37, 73, .18); }
 .industries-card-inner { padding: 7px 17px 9px; }
-.industries-card p { margin: 18px 0 21px; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.48; }
+.industries-card p { margin: 18px 0 21px; font-size: calc(clamp(15px, 1.25vw, 17px) - 2px); line-height: 1.48; }
 .industries-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 42px; row-gap: 16px; }
-.industry-item { display: flex; align-items: center; gap: 13px; min-width: 0; font-size: clamp(16px, 1.35vw, 18px); font-weight: 700; line-height: 1.25; }
+.industry-item { display: flex; align-items: center; gap: 13px; min-width: 0; font-size: calc(clamp(16px, 1.35vw, 18px) - 2px); font-weight: 700; line-height: 1.25; }
 .industry-item img { width: 33px; height: 33px; flex: 0 0 33px; object-fit: contain; }
 .b2b-specialised { margin-bottom: 0; }
 
@@ -30,18 +30,18 @@
 
 @media (max-width: 767.98px) {
     .b2b-shell { padding: 18px 22px 0; }
-    .b2b-hero h1 { font-size: 20px; letter-spacing: -.7px; white-space: nowrap; }
+    .b2b-hero h1 { font-size: 18px; letter-spacing: -.7px; white-space: nowrap; }
     .b2b-hero p { margin-bottom: 24px; }
     .b2b-intro { margin-bottom: 34px; }
     .b2b-solution-row { grid-template-columns: 1fr; gap: 23px; margin-bottom: 38px; }
     .b2b-feature-image { width: 100%; max-width: 430px; height: auto; min-height: 0; aspect-ratio: 1 / 1; justify-self: center; border-radius: 24px; }
-    .b2b-intro h2 { font-size: 18px; }
-    .b2b-copy h2, .industries-card h2 { font-size: 17px; }
-    .b2b-bullets { margin-top: 16px; font-size: 14px; }
+    .b2b-intro h2 { font-size: 16px; }
+    .b2b-copy h2, .industries-card h2 { font-size: 15px; }
+    .b2b-bullets { margin-top: 16px; font-size: 12px; }
     .industries-card { margin-bottom: 38px; padding: 14px; border-radius: 20px; }
     .industries-card-inner { padding: 12px 8px; }
-    .industries-card p { margin: 16px 0 20px; font-size: 14px; }
+    .industries-card p { margin: 16px 0 20px; font-size: 12px; }
     .industries-grid { grid-template-columns: 1fr; gap: 14px; }
-    .industry-item { font-size: 15px; }
+    .industry-item { font-size: 13px; }
     .industry-item img { width: 32px; height: 32px; flex-basis: 32px; }
 }

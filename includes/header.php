@@ -27,7 +27,7 @@ $_schemaData = $schemaData ?? [
             'url' => rtrim(SITE_URL, '/') . '/',
             'logo' => $_metaImage,
             'email' => 'info@careygo.in',
-            'telephone' => '+91-9850296178',
+            'telephone' => '+91-6355837347',
             'sameAs' => [],
         ],
         [
@@ -59,6 +59,7 @@ $_siteSearchItems = [
     ['title' => 'Business to Business', 'category' => 'Service', 'url' => 'index.php#services', 'text' => 'business to business b2b corporate industrial commercial shipment logistics'],
     ['title' => 'Reverse Pickup', 'category' => 'Service', 'url' => 'index.php#services', 'text' => 'reverse pickup return shipment logistics'],
     ['title' => 'International Airport to Airport', 'category' => 'Service', 'url' => 'index.php#services', 'text' => 'airport to airport international cargo urgent commercial shipments air freight'],
+    ['title' => 'Last Mile Delivery', 'category' => 'Service', 'url' => 'index.php#services', 'text' => 'last mile doorstep delivery tracking'],
     ['title' => 'Packing Solutions', 'category' => 'Service', 'url' => 'index.php#services', 'text' => 'packing solutions safe secure damage free transportation'],
     ['title' => 'Blog', 'category' => 'Page', 'url' => 'blog', 'text' => 'blog logistics courier tips ecommerce shipping delivery articles'],
 ];
@@ -89,7 +90,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="<?= htmlspecialchars(SITE_URL . '/') ?>">
     <title><?= htmlspecialchars($_pageTitle) ?></title>
-    <link rel="icon" type="image/webp" href="assets/images/favicon_LOGO.webp">
+    <link rel="icon" type="image/webp" href="assets/images/favicon-careygo.webp">
     <meta name="description" content="<?= htmlspecialchars($_metaDescription) ?>">
     <meta name="keywords" content="<?= htmlspecialchars($_metaKeywords) ?>">
     <meta name="robots" content="<?= htmlspecialchars($metaRobots ?? 'index, follow') ?>">

@@ -370,7 +370,7 @@ require_once 'includes/header.php';
             'image' => 'assets/images/E-Commerce.jpg',
         ],
         [
-            'title' => 'Cash on Delivery',
+            'title' => 'Pay on Delivery For Online Sellers',
             'description' => 'Secure COD services with timely remittance and hassle-free payment collection support.',
             'image' => 'assets/images/Cash on Delivery - COD.jpeg',
         ],
@@ -380,87 +380,107 @@ require_once 'includes/header.php';
             'image' => 'assets/images/Online Sellers - D2C.jpg',
         ],
         [
-            'title' => 'Express Service',
+            'title' => 'Economic Domestic Express Service',
             'description' => 'Quick and affordable express courier service for regular time-bound deliveries.',
             'image' => 'assets/images/Express Services.jpeg',
         ],
         [
-            'title' => 'Business to Business',
+            'title' => 'B2B Express – Delivery Date Guarantee',
             'description' => 'Efficient logistics solutions for corporate, industrial, and commercial shipment requirements.',
             'image' => 'assets/images/Business to Business - B2B.jpeg',
         ],
         [
-            'title' => 'Reverse Pickup',
+            'title' => 'Reverse Pickup All Over India',
             'description' => 'Easy reverse pickup service for returns, exchanges, and product collection from customers.',
             'image' => 'assets/images/Reverse Pickup.jpg',
         ],
         [
-            'title' => 'International Airport to Airport',
+            'title' => 'International Airport-to-Airport Cargo',
             'description' => 'Fast airport-to-airport cargo solutions for urgent international commercial shipments.',
             'image' => 'assets/images/International - Airport to Airport.jpg',
         ],
         [
-            'title' => 'Packing Solutions',
+            'title' => 'Last Mile Delivery',
+            'description' => 'Reliable and efficient last-mile delivery solutions, ensuring shipments reach customers safely and on time. We provide seamless doorstep delivery with real-time tracking and professional handling, creating a smooth and satisfying delivery experience.',
+            'image' => 'assets/images/last-mile-delivery.webp',
+        ],
+        [
+            'title' => 'Complete Packaging Solutions',
             'description' => 'Professional packing solutions ensuring safe, secure, and damage-free transportation.',
             'image' => 'assets/images/Packaging Solutions.jpg',
         ],
     ];
     ?>
 
+    <!-- ===== ABOUT / DELIVERY SECTION ===== -->
+    <section class="about-section position-relative" id="about-us">
+        <div class="container position-relative z-1 mb-lg-5 pt-0">
+            <div class="row align-items-stretch g-4">
+                <!-- Left Side: Image -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="assets/images/about-careygo.webp" alt="Careygo air and road logistics"
+                        class="img-fluid w-100 shadow-sm h-100" style="object-fit: cover; border-radius: 30px;" loading="lazy" decoding="async">
+                </div>
+
+                <!-- Right Side: Content -->
+                <div class="col-lg-6 position-relative">
+                    <div class="position-relative z-2 bg-white h-100 d-flex flex-column justify-content-center shadow-sm p-4 p-lg-5"
+                        style="border-radius: 30px;">
+                        <div>
+                            <h6 class="text-primary-custom fw-bold text-uppercase mb-3"
+                                style="font-size: 13px; letter-spacing: 1px;">ABOUT CAREYGO</h6>
+                            <h2 class="fw-bold mb-4 text-dark about-heading">
+                                CAREYGO – Your Logistics Partner for Time-Critical &amp; Industrial Shipments.
+                            </h2>
+                            <p class="text-muted mb-3 about-desc" style="max-width: 95%;">
+                                CAREYGO is an integrated logistics solutions provider offering reliable domestic and international courier, cargo and freight forwarding services. We specialize in B2B logistics and time-critical shipments, serving industries such as automotive, engineering, manufacturing, defence, aerospace, electronics and e-commerce.
+                            </p>
+                            <p class="text-muted mb-3 about-desc" style="max-width: 95%;">
+                                Backed by a pan-India network of logistics partners and warehousing facilities in Gujarat and Maharashtra, we are committed to timely deliveries, competitive rates, safe handling of valuable cargo and responsive customer support. Our delivery-date commitment, supported by a proportionate freight refund for eligible delayed shipments, reflects our focus on accountability and reliability.
+                            </p>
+                            <p class="text-muted mb-5 about-desc" style="max-width: 95%;">
+                                Led by a founder with 27 years of industry and leadership experience, CAREYGO combines domain expertise with a customer-first approach to deliver dependable logistics solutions.
+                            </p>
+                            <div class="about-capabilities">
+                                <div class="about-capability">
+                                    <img src="assets/images/ab-1.webp" alt="" loading="lazy">
+                                    <div><h3>Domestic &amp; International</h3><p>Courier and cargo solutions</p></div>
+                                </div>
+                                <div class="about-capability">
+                                    <img src="assets/images/ab-2.webp" alt="" loading="lazy">
+                                    <div><h3>B2B Air Cargo</h3><p>Time-sensitive shipments</p></div>
+                                </div>
+                                <div class="about-capability">
+                                    <img src="assets/images/ab-3.webp" alt="" loading="lazy">
+                                    <div><h3>Freight Forwarding</h3><p>Air and sea freight</p></div>
+                                </div>
+                                <div class="about-capability">
+                                    <img src="assets/images/ab-4.webp" alt="" loading="lazy">
+                                    <div><h3>Warehousing</h3><p>Gujarat and Maharashtra</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ===== SERVICES SECTION ===== -->
     <section class="services-section" id="services">
         <div class="container">
-            <!-- Top Section: Intro Text (Left) + First 3 Cards (Right) -->
-            <div class="row gx-5 mb-4">
-                <!-- Left Column: Title and Description -->
-                <div class="col-lg-3 mb-5 mb-lg-0 services-intro text-start pe-lg-4 pt-2">
+                <div class="services-intro text-center pt-2 mb-4">
                     <h6 class="text-primary-custom text-uppercase mb-3"
                         style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5px;">
                         OUR SERVICES</h6>
                     <h2 class="fw-bold mb-4"
                         style="font-family: 'Montserrat', sans-serif; font-size: 42px; color: #1a1a1a; line-height: 1.15; letter-spacing: -1px;">
-                        Business <br>Verticals
+                        Business Verticals
                     </h2>
-                    <p class="mb-5"
-                        style="font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.7; color: #6C757D;">
-                        Drive your freight forward with cutting-edge logistics. We deliver smarter supply chain
-                        solutions.
-                    </p>
-                    <a href="#contact-us"
-                        class="btn btn-primary-custom cta-arrow-pill rounded-pill text-white px-4 py-2 d-inline-flex align-items-center gap-2 fw-semibold">
-                        Connect With Us
-                        <span
-                            class="icon-circle bg-white rounded-circle d-flex align-items-center justify-content-center"
-                            style="width: 20px; height: 20px;">
-                            <i class="bi bi-arrow-up-right btn-arrow" style="font-size: 10px;"></i>
-                        </span>
-                    </a>
                 </div>
 
-                <!-- Right Column: First 3 Services Grid -->
-                <div class="col-lg-9">
-                    <div class="row g-4 h-100">
-                        <?php foreach (array_slice($homeServices, 0, 3) as $service): ?>
-                        <div class="col-lg-4 col-md-6 col-12">
-                            <div class="service-card h-100 text-center">
-                                <div class="service-img-wrapper mb-3">
-                                    <img src="<?= h($service['image']) ?>" alt="<?= h($service['title']) ?>"
-                                        class="img-fluid rounded-3" loading="lazy" decoding="async">
-                                </div>
-                                <h4 class="service-title h6 fw-bold mb-3 text-primary-custom"><?= h($service['title']) ?></h4>
-                                <p class="service-desc text-muted mb-0">
-                                    <?= h($service['description']) ?>
-                                </p>
-                            </div>
-                        </div>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Section: Remaining Cards (4 per row) -->
             <div class="row g-4">
-                <?php foreach (array_slice($homeServices, 3) as $service): ?>
+                <?php foreach ($homeServices as $service): ?>
                 <div class="col-lg-3 col-md-6 col-12">
                     <div class="service-card h-100 text-center">
                         <div class="service-img-wrapper mb-3">
@@ -496,174 +516,13 @@ require_once 'includes/header.php';
                 </div>
             </div>
 
-            <!-- Features Grid (Horizontal Row) -->
-            <div class="row g-4 g-lg-5 mt-2 mb-0">
-                <!-- Feature 1 -->
-                <div class="col-lg-3 col-md-6 col-12">
-                    <div class="feature-item h-100 pb-0">
-                        <div class="feature-title-group mb-3 text-primary-custom">
-                            <h5 class="feature-title fw-bold mb-0">Startup Founder’s Qualification &</h5>
-                            <h5 class="feature-title fw-bold">Automotive Industry Experience</h5>
-                        </div>
-                        <p class="feature-desc text-muted mb-4" style="line-height: 1.6;">
-                            The founder is a Mechanical Engineer and an IIM Calcutta alumnus with 27 years of experience
-                            in the automotive industry.
-                        </p>
-                        <div
-                            class="feature-icon-wrapper rounded-4 bg-white d-flex align-items-center justify-content-center">
-                            <img src="assets/images/founder-icon.png" alt="Startup Founder"
-                                class="feature-icon" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="col-lg-3 col-md-6 col-12">
-                    <div class="feature-item h-100 pb-0">
-                        <div class="feature-title-group mb-3 text-primary-custom">
-                            <h5 class="feature-title feature-title-nowrap-wide fw-bold mb-0">100% On Time for Premium Shipment</h5>
-                            <h5 class="feature-title fw-bold">with Money Back Guarantee</h5>
-                        </div>
-                        <p class="feature-desc text-muted mb-4" style="line-height: 1.6;">
-                            Freight charges will be refunded in proportion to the delivery delay.Fast and reliable
-                            logistics you can trust.
-                        </p>
-                        <div
-                            class="feature-icon-wrapper rounded-4 bg-white d-flex align-items-center justify-content-center">
-                            <img src="assets/images/why-choose-icon-1.png" alt="Money Back Guarantee" class="feature-icon" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="col-lg-3 col-md-6 col-12">
-                    <div class="feature-item h-100 pb-0">
-                        <div class="feature-title-group mb-3 text-primary-custom">
-                            <h5 class="feature-title fw-bold mb-0">Secure Handling for</h5>
-                            <h5 class="feature-title fw-bold">Fragile <span class="mobile-feature-title-break">Items</span></h5>
-                        </div>
-                        <p class="feature-desc text-muted mb-4" style="line-height: 1.6;">
-                            Carefully packed and transported with extra protection. Safe, reliable, and damage-free
-                            delivery assurance.
-                        </p>
-                        <div
-                            class="feature-icon-wrapper rounded-4 bg-white d-flex align-items-center justify-content-center">
-                            <img src="assets/images/why-choose-icon-3.png" alt="Secure Handling" class="feature-icon" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Feature 4 -->
-                <div class="col-lg-3 col-md-6 col-12">
-                    <div class="feature-item h-100 pb-0">
-                        <div class="feature-title-group mb-3 text-primary-custom">
-                            <h5 class="feature-title fw-bold mb-0">Dedicated Call Pickup</h5>
-                            <h5 class="feature-title fw-bold">in 30 Seconds</h5>
-                        </div>
-                        <p class="feature-desc text-muted mb-4" style="line-height: 1.6;">
-                            Quick response support for all shipment queries. Fast, reliable, and customer-focused
-                            assistance.<br>
-                        </p>
-                        <div
-                            class="feature-icon-wrapper rounded-4 bg-white d-flex align-items-center justify-content-center">
-                            <img src="assets/images/why-choose-icon-4.png" alt="Dedicated Call Pickup"
-                                class="feature-icon" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== ABOUT / DELIVERY SECTION ===== -->
-    <section class="about-section position-relative" id="about-us" style="margin-top: -45px;">
-        <div class="container position-relative z-1 mb-lg-5 pt-0">
-            <div class="row align-items-stretch g-4">
-                <!-- Left Side: Image -->
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <img src="assets/images/about-image.jpg" alt="About Careygo Delivery"
-                        class="img-fluid w-100 shadow-sm h-100" style="object-fit: cover; border-radius: 30px;" loading="lazy" decoding="async">
-                </div>
-
-                <!-- Right Side: Content -->
-                <div class="col-lg-6 position-relative">
-                    <div class="position-relative z-2 bg-white h-100 d-flex flex-column justify-content-center shadow-sm p-4 p-lg-5"
-                        style="border-radius: 30px;">
-                        <div>
-                            <h6 class="text-primary-custom fw-bold text-uppercase mb-3"
-                                style="font-size: 13px; letter-spacing: 1px;">ABOUT CAREYGO</h6>
-                            <h2 class="fw-bold mb-4 text-dark about-heading">
-                                Maximizing efficiency <br>in delivery services
-                            </h2>
-                            <p class="text-muted mb-5 about-desc" style="max-width: 95%;">
-                                logistics company specializes in managing the transportation, storage, and distribution
-                                of
-                                goods. It offers services such as freight forwarding, warehousing, inventory manage
-                                supply
-                                chain transportation logistic solutions.
-                            </p>
-
-                            <!-- Subtle bottom right image overlay for about content -->
-                            <img src="assets/images/ABOUT-BG.png" alt="" class="about-bg-image z-0 pe-none" loading="lazy" decoding="async">
-
-                            <!-- Bullet Points -->
-                            <div class="row mb-5 gy-3 position-relative z-2">
-                                <div class="col-sm-6">
-                                    <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
-                                        <li class="about-feature-item">
-                                            <span class="about-icon"><i
-                                                    class="bi bi-arrow-right text-primary-custom"></i></span> Safe
-                                            Packing
-                                        </li>
-                                        <li class="about-feature-item">
-                                            <span class="about-icon"><i
-                                                    class="bi bi-arrow-right text-primary-custom"></i></span> Ship
-                                            Everywhere
-                                        </li>
-                                        <li class="about-feature-item">
-                                            <span class="about-icon"><i
-                                                    class="bi bi-arrow-right text-primary-custom"></i></span> Zero
-                                            Risk
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div class="col-sm-6">
-                                    <ul class="list-unstyled mb-0 mt-3 mt-sm-0 d-flex flex-column gap-3">
-                                        <li class="about-feature-item">
-                                            <span class="about-icon"><i
-                                                    class="bi bi-arrow-right text-primary-custom"></i></span> In Time
-                                            Delivery
-                                        </li>
-                                        <li class="about-feature-item">
-                                            <span class="about-icon"><i
-                                                    class="bi bi-arrow-right text-primary-custom"></i></span> Cost
-                                            Saving
-                                        </li>
-                                        <li class="about-feature-item">
-                                            <span class="about-icon"><i
-                                                    class="bi bi-arrow-right text-primary-custom"></i></span> Cost
-                                            Saving
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- CTA Button -->
-                            <div class="mt-2 text-start pb-2">
-                                <a href="#contact-us"
-                                    class="btn btn-primary-custom cta-arrow-pill rounded-pill text-white px-4 py-2 fw-bold d-inline-flex align-items-center position-relative z-2"
-                                    style="font-size: 14px; letter-spacing: 0.5px; transition: all 0.3s ease;">
-                                    Connect With Us
-                                    <span
-                                        class="ms-2 d-inline-flex align-items-center justify-content-center bg-white rounded-circle"
-                                        style="width: 24px; height: 24px;">
-                                        <i class="bi bi-arrow-up-right btn-arrow"></i>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="why-capabilities">
+                <article class="why-capability"><img src="assets/images/WC-1.webp" alt="" loading="lazy"><div><h3>Startup Founder's Qualification, Leadership Experience, and Global Exposure</h3><p>The founder is a Mechanical Engineer and an IIM Calcutta alumnus, bringing 27 years of professional experience in the automotive industry, engineering leadership and business management.</p></div></article>
+                <article class="why-capability"><img src="assets/images/WC-2.webp" alt="" loading="lazy"><div><h3>On-Time Delivery Commitment with Money-Back Guarantee for Premium Shipments</h3><p>Freight charges will be refunded in proportion to the delivery delay. Fast and reliable logistics you can trust.</p></div></article>
+                <article class="why-capability"><img src="assets/images/WC-4.webp" alt="" loading="lazy"><div><h3>Specialised Handling for Fragile &amp; Valuable Cargo</h3><p>We provide careful handling, appropriate packaging and additional protection to minimise the risk of transit damage.</p></div></article>
+                <article class="why-capability"><img src="assets/images/WC-3.webp" alt="" loading="lazy"><div><h3>Our Commitment for the Delivery Date, We Pay for the Delay</h3><p>We commit to a definite delivery date for every eligible shipment. If we miss the committed date, we refund a proportionate amount of the freight charges based on the delay.</p></div></article>
+                <article class="why-capability"><img src="assets/images/WC-5.webp" alt="" loading="lazy"><div><h3>Competitive Domestic &amp; International Freight Rates</h3><p>Our established network of domestic and international freight forwarding partners enables us to offer competitive rates while maintaining reliable service standards.</p></div></article>
+                <article class="why-capability"><img src="assets/images/WC-6.webp" alt="" loading="lazy"><div><h3>Daily Tracking Dashboard &amp; Dedicated Customer Support</h3><p>Stay updated on your shipment status through our easy-to-use tracking dashboard. Our dedicated support team is always available to assist you.</p></div></article>
             </div>
         </div>
     </section>
@@ -694,7 +553,7 @@ require_once 'includes/header.php';
                                 <div class="col-md-6">
                                     <label for="contactPhone" class="form-label">Phone Number</label>
                                     <input type="tel" class="form-control" id="contactPhone" name="phone"
-                                        placeholder="98502 96178" inputmode="numeric" maxlength="14"
+                                        placeholder="Enter 10 digit contact number" inputmode="numeric" maxlength="14"
                                         pattern="^(?:\+91[\s-]?)?[6-9][0-9]{9}$" required>
                                     <div class="invalid-feedback">Please enter a valid 10 digit phone number.</div>
                                 </div>
@@ -745,7 +604,7 @@ require_once 'includes/header.php';
                             <span class="contact-quick-icon"><i class="bi bi-headset"></i></span>
                             <div>
                                 <span class="contact-quick-label">Need help?</span>
-                                <a href="tel:9850296178">98502 96178</a>
+                                <a href="tel:6355837347">63558 37347</a>
                             </div>
                         </div>
                     </div>
