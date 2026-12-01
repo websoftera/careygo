@@ -30,7 +30,7 @@ body { background: #fff; color: var(--ink); }
 .corporate-offices strong { color: var(--network-blue); font-weight: 700; }
 
 @media (max-width: 650px) {
-    .network-directory { padding: 0 30px 8px; }
+    .network-directory { padding: 16px 30px 8px; }
     .network-intro p { margin-bottom: 28px; font-size: 8px; }
     .desktop-break { display: none; }
     .network-layout { display: flex; flex-direction: column; gap: 27px; }

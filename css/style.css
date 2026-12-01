@@ -3709,9 +3709,22 @@ ul {
 .home-page-actions { display: flex; justify-content: flex-end; margin: -8px 0 18px; }
 .home-page-action { align-items: center; background: #fff; border: 1.5px solid #e4e7f0; border-radius: 10px; color: #001A93; display: inline-flex; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; gap: 6px; min-height: 38px; padding: 8px 14px; text-decoration: none; }
 .home-page-action:hover, .home-page-action:focus { background: #001A93; border-color: #001A93; color: #fff; }
+.page-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.page-title-row > h1, .page-title-row > h3 { min-width: 0; text-align: left; }
+.page-title-row .home-page-action { flex: 0 0 auto; white-space: nowrap; width: auto; }
+.public-tool-heading > div { flex: 1; min-width: 0; }
+@media (min-width: 768px) {
+    .b2b-hero p, .network-intro p { text-align: left; }
+}
 @media (max-width: 767.98px) {
     .home-page-actions { display: block; margin-top: -4px; }
     .home-page-action { justify-content: center; width: 100%; }
+    .page-title-row { display: block; position: relative; padding-top: 48px; }
+    .page-title-row .home-page-action { position: absolute; top: 0; right: 0; width: auto; font-size: 11px; padding: 7px 9px; }
+    .b2b-hero .page-title-row h1, .network-intro .page-title-row h1 { text-align: center; }
+    .b2b-hero .page-title-row h1 { white-space: normal; }
+    .public-tool-heading { position: relative; padding-top: 48px; }
+    .public-tool-heading .page-title-row { position: static; padding-top: 0; }
 }
 
 /* Mobile about section: match Services heading and spacing rhythm */

@@ -8,10 +8,9 @@ require_once __DIR__ . '/includes/header.php';
 <main class="b2b-page">
     <section class="b2b-shell" aria-labelledby="b2b-title">
         <header class="b2b-hero">
-            <h1 id="b2b-title">B2B Logistics Solutions</h1>
+            <div class="page-title-row"><h1 id="b2b-title">B2B Logistics Solutions</h1><a href="index.php" class="home-page-action"><i class="bi bi-house-door"></i> Back to Home</a></div>
             <p>CAREYGO - Your Logistics Partner for Time-Critical &amp; Industrial Shipments.</p>
         </header>
-        <div class="home-page-actions"><a href="index.php" class="home-page-action"><i class="bi bi-house-door"></i> Back to Home</a></div>
 
         <section class="b2b-intro" aria-labelledby="b2b-intro-title">
             <h2 id="b2b-intro-title">Integrated Logistics for Industrial &amp; Commercial Businesses</h2>
