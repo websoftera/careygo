@@ -439,7 +439,7 @@ require_once 'includes/header.php';
                                 Backed by a pan-India network of logistics partners and warehousing facilities in Gujarat and Maharashtra, we are committed to timely deliveries, competitive rates, safe handling of valuable cargo and responsive customer support. Our delivery-date commitment, supported by a proportionate freight refund for eligible delayed shipments, reflects our focus on accountability and reliability.
                             </p>
                             <p class="text-muted mb-5 about-desc" style="max-width: 95%;">
-                                Led by a founder with 27 years of industry and leadership experience, CAREYGO combines domain expertise with a customer-first approach to deliver dependable logistics solutions.
+                                Led by a Mechanical Engineer and IIM Calcutta alumnus with 27 years of automotive, engineering and business leadership experience, CAREYGO combines industry expertise with a customer-first approach to deliver reliable logistics solutions.
                             </p>
                             <div class="about-capabilities">
                                 <div class="about-capability">
