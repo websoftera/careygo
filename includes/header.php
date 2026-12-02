@@ -7,6 +7,19 @@ require_once __DIR__ . '/../lib/auth.php';
 
 $_navUser = auth_user();   // null = guest, array = logged-in payload
 $_currentPage = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
+require_once __DIR__ . '/../lib/seo.php';
+if (isset(seo_pages()[$_currentPage])) {
+    try {
+        $seoStmt = $pdo->prepare('SELECT meta_title, meta_description FROM page_seo WHERE page_key = ?');
+        $seoStmt->execute([$_currentPage]);
+        if ($seoSettings = $seoStmt->fetch(PDO::FETCH_ASSOC)) {
+            $pageTitle = $seoSettings['meta_title'];
+            $metaDescription = $seoSettings['meta_description'];
+        }
+    } catch (PDOException $e) {
+        // Existing page defaults remain available until SEO settings are installed.
+    }
+}
 $_styleVersion = @filemtime(__DIR__ . '/../css/style.css') ?: time();
 $_defaultTitle = 'Careygo Logistics - Courier, Cargo and Delivery Services';
 $_defaultDescription = 'Careygo provides courier, cargo, ecommerce shipping, B2B logistics, express delivery, shipment tracking, and rate estimates across India.';

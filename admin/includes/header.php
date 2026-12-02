@@ -94,6 +94,11 @@
                     <span>Blogs</span>
                 </a>
             </li>
+            <li>
+                <a href="seo.php" class="sidebar-link <?= ($activePage ?? '') === 'seo' ? 'active' : '' ?>">
+                    <i class="bi bi-search"></i><span>Page SEO</span>
+                </a>
+            </li>
 
             <li class="nav-section-label mt-2">Account</li>
             <li>
