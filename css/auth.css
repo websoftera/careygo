@@ -373,6 +373,15 @@
         padding: 32px 20px;
         border-radius: 16px;
     }
+
+    .login-page .auth-standalone { flex: 0 0 auto; }
+    .login-page .auth-standalone .auth-panel-right { align-items: flex-start; padding: 16px 24px; }
+    .login-page .auth-standalone .auth-form-wrap { padding: 18px 20px; }
+    .login-page .auth-mobile-home { margin-bottom: 6px; }
+    .login-page .auth-form-wrap > .text-center.mb-4 { margin-bottom: 10px !important; }
+    .login-page .auth-form-subtitle { margin-bottom: 14px; }
+    .login-page #loginForm > .mb-4 { margin-bottom: 12px !important; }
+    .login-page #loginForm .auth-form-row { margin: 0 0 10px; }
 }
 
 /* Compact auth pages when loaded inside the mobile popup */

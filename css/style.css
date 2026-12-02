@@ -4216,6 +4216,23 @@ ul {
 }
 
 /* ===== BLOG PAGES ===== */
+@media (max-width: 767.98px) {
+    .page-title-row > h1,
+    .page-title-row > h3,
+    .auth-form-title,
+    .small-page-banner-content h1 {
+        color: #001A93 !important;
+        font-size: 23px !important;
+    }
+
+    .small-page-banner {
+        background-image: linear-gradient(rgba(244, 246, 251, 0.94), rgba(244, 246, 251, 0.94)), url('../assets/images/ABOUT-BG.png') !important;
+    }
+    .small-page-banner .breadcrumb-item,
+    .small-page-banner .breadcrumb-item.active,
+    .small-page-banner .breadcrumb-item a,
+    .small-page-banner .breadcrumb-item + .breadcrumb-item::before { color: #001A93 !important; }
+}
 .small-page-banner {
     min-height: 230px;
     display: flex;

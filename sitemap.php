@@ -7,10 +7,12 @@ header('Content-Type: application/xml; charset=UTF-8');
 $baseUrl = rtrim(SITE_URL, '/');
 $today = date('Y-m-d');
 $urls = [
-    ['loc' => $baseUrl . '/', 'lastmod' => $today, 'priority' => '1.0', 'changefreq' => 'weekly'],
-    ['loc' => $baseUrl . '/public-tracking.php', 'lastmod' => $today, 'priority' => '0.8', 'changefreq' => 'weekly'],
-    ['loc' => $baseUrl . '/rate-calculator.php', 'lastmod' => $today, 'priority' => '0.8', 'changefreq' => 'weekly'],
-    ['loc' => $baseUrl . '/blog', 'lastmod' => $today, 'priority' => '0.7', 'changefreq' => 'weekly'],
+    ['loc' => $baseUrl . '/', 'priority' => '1.0', 'changefreq' => 'weekly'],
+    ['loc' => $baseUrl . '/public-tracking.php', 'priority' => '0.8', 'changefreq' => 'weekly'],
+    ['loc' => $baseUrl . '/rate-calculator.php', 'priority' => '0.8', 'changefreq' => 'weekly'],
+    ['loc' => $baseUrl . '/b2b-logistics.php', 'priority' => '0.8', 'changefreq' => 'monthly'],
+    ['loc' => $baseUrl . '/network.php', 'priority' => '0.8', 'changefreq' => 'monthly'],
+    ['loc' => $baseUrl . '/blog', 'priority' => '0.7', 'changefreq' => 'weekly'],
 ];
 
 try {
@@ -48,7 +50,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 <?php foreach ($urls as $url): ?>
     <url>
         <loc><?= htmlspecialchars($url['loc'], ENT_XML1) ?></loc>
-        <lastmod><?= htmlspecialchars($url['lastmod'], ENT_XML1) ?></lastmod>
+        <?php if (!empty($url['lastmod'])): ?><lastmod><?= htmlspecialchars($url['lastmod'], ENT_XML1) ?></lastmod><?php endif; ?>
         <changefreq><?= htmlspecialchars($url['changefreq'], ENT_XML1) ?></changefreq>
         <priority><?= htmlspecialchars($url['priority'], ENT_XML1) ?></priority>
     </url>
