@@ -13,7 +13,7 @@ require_once __DIR__ . '/includes/header.php';
         </header>
 
         <section class="b2b-intro" aria-labelledby="b2b-intro-title">
-            <h2 id="b2b-intro-title">Integrated Logistics for Industrial &amp; Commercial Businesses</h2>
+            <h2 id="b2b-intro-title">Integrated Logistics for Industrial<span class="mobile-heading-break"><br></span> &amp; Commercial Businesses</h2>
             <p>We provide dependable domestic and international logistics solutions for businesses, supporting critical supply chains through reliable transportation, efficient cargo handling and coordinated delivery services.</p>
         </section>
 
