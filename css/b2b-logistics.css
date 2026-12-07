@@ -3,13 +3,14 @@
 .b2b-shell { width: min(100%, 1280px); margin: 0 auto; padding: 46px clamp(24px, 5vw, 72px) 54px; }
 .b2b-hero { text-align: center; }
 .b2b-hero h1, .b2b-page h2 { margin: 0; color: var(--b2b-blue); font-family: 'Montserrat', sans-serif; font-weight: 700; }
-.b2b-hero h1 { font-size: calc(clamp(26px, 2.55vw, 35px) - 2px); text-transform: uppercase; letter-spacing: -.5px; }
+.b2b-hero h1 { font-size: 29px; text-transform: uppercase; letter-spacing: -.5px; }
 .b2b-hero p { margin: 12px 0 30px; font-size: calc(clamp(16px, 1.55vw, 21px) - 2px); font-weight: 600; line-height: 1.3; }
 .b2b-intro { margin-bottom: 46px; }
-.b2b-intro h2 { font-size: calc(clamp(18px, 1.85vw, 26px) - 2px); }
+.b2b-intro h2 { font-size: 23px; }
+.mobile-heading-break { display: none; }
 .b2b-intro p, .b2b-copy p { max-width: 100%; margin: 13px 0 0; font-size: calc(clamp(15px, 1.25vw, 17px) - 2px); font-weight: 400; line-height: 1.5; }
 .b2b-solution-row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .72fr); align-items: stretch; gap: clamp(28px, 5vw, 70px); margin-bottom: 46px; }
-.b2b-copy h2, .industries-card h2 { position: relative; display: inline-block; padding-bottom: 6px; border-bottom: 2px solid #363636; font-size: calc(clamp(17px, 1.7vw, 24px) - 2px); line-height: 1.15; }
+.b2b-copy h2, .industries-card h2 { position: relative; display: inline-block; padding-bottom: 6px; border-bottom: 2px solid #363636; font-size: 22px; line-height: 1.15; }
 .b2b-copy h2::after, .industries-card h2::after { content: ''; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; border-radius: 50%; background: #424247; }
 .b2b-bullets { display: grid; gap: 3px; margin: 18px 0 0; padding: 0; list-style: none; font-size: calc(clamp(15px, 1.25vw, 17px) - 2px); line-height: 1.45; }
 .b2b-bullets li { position: relative; padding-left: 22px; }
@@ -30,13 +31,14 @@
 
 @media (max-width: 767.98px) {
     .b2b-shell { padding: 18px 22px 0; }
-    .b2b-hero h1 { font-size: 18px; letter-spacing: -.7px; white-space: nowrap; }
+    .b2b-hero h1 { font-size: 26px; letter-spacing: -.7px; }
     .b2b-hero p { margin-bottom: 24px; }
     .b2b-intro { margin-bottom: 34px; }
     .b2b-solution-row { grid-template-columns: 1fr; gap: 23px; margin-bottom: 38px; }
     .b2b-feature-image { width: 100%; max-width: 430px; height: auto; min-height: 0; aspect-ratio: 1 / 1; justify-self: center; border-radius: 24px; }
-    .b2b-intro h2 { font-size: 16px; }
-    .b2b-copy h2, .industries-card h2 { font-size: 15px; }
+    .b2b-intro h2 { margin-inline: -12px; font-size: 19px; letter-spacing: -.2px; }
+    .mobile-heading-break { display: inline; }
+    .b2b-copy h2, .industries-card h2 { font-size: 18px; }
     .b2b-bullets { margin-top: 16px; font-size: 12px; }
     .industries-card { margin-bottom: 38px; padding: 14px; border-radius: 20px; }
     .industries-card-inner { padding: 12px 8px; }
