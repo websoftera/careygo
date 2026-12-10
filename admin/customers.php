@@ -241,7 +241,7 @@ function viewCustomer(id) {
         const c = data.customer;
         document.getElementById('customerModalBody').innerHTML = `
             <div class="text-center mb-3">
-                <div class="user-avatar-sm mx-auto mb-2" style="width:52px;height:52px;font-size:20px;">${c.full_name.charAt(0).toUpperCase()}</div>
+                <div class="user-avatar-sm mx-auto mb-2" style="width:52px;height:52px;font-size:20px;">${escH(c.full_name.charAt(0).toUpperCase())}</div>
                 <h6 class="mb-0">${escH(c.full_name)}</h6>
                 <small class="text-muted">${escH(c.email)}</small>
             </div>

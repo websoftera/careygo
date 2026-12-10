@@ -76,7 +76,11 @@ class EmailService
 
         $attachment = [
             'name' => 'Careygo_Receipt_' . $shipment['tracking_no'] . '.pdf',
-            'data' => $pdfContent
+            'data' => $pdfContent,
+            'inline' => [
+                'careygo-logo' => __DIR__ . '/../assets/images/Main-Careygo-logo-blue.png',
+                'careygo-banner' => __DIR__ . '/../assets/images/Main-banner-1.jpg',
+            ],
         ];
 
         return $this->send($to, $customer['full_name'], $subject, $body, $attachment);
@@ -354,245 +358,9 @@ HTML;
 
         $qrCode = urlencode($shipment['tracking_no']);
 
-        return <<<HTML
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AWB Receipt - {$trackingNo}</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #f9fafb; padding: 20px; }
-        .awb-container { max-width: 900px; margin: 0 auto; background: #fff; }
-        .awb-header { background: linear-gradient(135deg, #001A93 0%, #3B5BDB 100%); color: #fff; padding: 30px; text-align: center; }
-        .awb-header h1 { font-size: 32px; margin-bottom: 5px; }
-        .awb-header p { font-size: 14px; opacity: 0.9; }
-        .awb-logo { font-size: 48px; margin-bottom: 10px; }
-        .awb-content { padding: 30px; }
-        .section { margin-bottom: 30px; border: 1px solid #e4e7f0; border-radius: 8px; overflow: hidden; }
-        .section-header { background: #f0f2f9; padding: 15px 20px; border-bottom: 2px solid #001A93; font-weight: 700; color: #001A93; font-size: 13px; text-transform: uppercase; }
-        .section-body { padding: 20px; }
-        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; }
-        .row.full { grid-template-columns: 1fr; }
-        .field { }
-        .field-label { font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; margin-bottom: 5px; }
-        .field-value { font-size: 14px; color: #333; }
-        .tracking-number { font-size: 24px; font-weight: 700; font-family: 'Courier New', monospace; color: #001A93; }
-        .table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        .table th { background: #f0f2f9; padding: 10px; text-align: left; font-size: 12px; font-weight: 700; color: #001A93; border-bottom: 2px solid #001A93; }
-        .table td { padding: 12px 10px; border-bottom: 1px solid #e4e7f0; font-size: 13px; }
-        .table tr:last-child td { border-bottom: none; }
-        .text-right { text-align: right; }
-        .text-bold { font-weight: 700; }
-        .amount { font-weight: 700; color: #001A93; }
-        .divider { border-bottom: 2px solid #e4e7f0; margin: 15px 0; }
-        .total-row { background: #f0f2f9; font-weight: 700; }
-        .footer { background: #f9fafb; padding: 20px; text-align: center; font-size: 11px; color: #666; border-top: 1px solid #e4e7f0; }
-        .qr-code { text-align: center; margin: 20px 0; }
-        .qr-code img { max-width: 150px; }
-        .status-badge { display: inline-block; background: #4caf50; color: #fff; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; }
-        .print-btn { display: block; width: 200px; margin: 20px auto; padding: 12px; background: #001A93; color: #fff; text-align: center; text-decoration: none; border-radius: 6px; font-weight: 600; }
-        @media print {
-            body { background: #fff; padding: 0; }
-            .print-btn { display: none; }
-        }
-    </style>
-</head>
-<body>
-    <div class="awb-container">
-        <div class="awb-header">
-            <div class="awb-logo">📦</div>
-            <h1>CAREYGO LOGISTICS</h1>
-            <p>Air Waybill Receipt</p>
-        </div>
+        return require __DIR__ . '/receipt_email_template.php';
 
-        <div class="awb-content">
-            <!-- Tracking Number -->
-            <div class="section">
-                <div class="section-header">📌 Tracking Information</div>
-                <div class="section-body">
-                    <div style="text-align: center; padding: 20px; background: #f0f2f9; border-radius: 8px;">
-                        <div class="field-label">Your Tracking Number</div>
-                        <div class="tracking-number">{$trackingNo}</div>
-                        <div class="qr-code">
-                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={$qrCode}" alt="QR Code">
-                        </div>
-                        <div style="margin-top: 10px;">
-                            <span class="status-badge">✓ BOOKED</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Sender Details -->
-            <div class="section">
-                <div class="section-header">📤 Sender Details</div>
-                <div class="section-body">
-                    <div class="row">
-                        <div class="field">
-                            <div class="field-label">Name</div>
-                            <div class="field-value">{$pickupName}</div>
-                        </div>
-                        <div class="field">
-                            <div class="field-label">Phone</div>
-                            <div class="field-value">{$pickupPhone}</div>
-                        </div>
-                    </div>
-                    <div class="row full">
-                        <div class="field">
-                            <div class="field-label">Address</div>
-                            <div class="field-value">{$pickupAddr}</div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="field">
-                            <div class="field-label">City</div>
-                            <div class="field-value">{$pickupCity}</div>
-                        </div>
-                        <div class="field">
-                            <div class="field-label">State</div>
-                            <div class="field-value">{$pickupState}</div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="field">
-                            <div class="field-label">Pincode</div>
-                            <div class="field-value">{$pickupPin}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Receiver Details -->
-            <div class="section">
-                <div class="section-header">📥 Receiver Details</div>
-                <div class="section-body">
-                    <div class="row">
-                        <div class="field">
-                            <div class="field-label">Name</div>
-                            <div class="field-value">{$delivName}</div>
-                        </div>
-                        <div class="field">
-                            <div class="field-label">Phone</div>
-                            <div class="field-value">{$delivPhone}</div>
-                        </div>
-                    </div>
-                    <div class="row full">
-                        <div class="field">
-                            <div class="field-label">Address</div>
-                            <div class="field-value">{$delivAddr}</div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="field">
-                            <div class="field-label">City</div>
-                            <div class="field-value">{$delivCity}</div>
-                        </div>
-                        <div class="field">
-                            <div class="field-label">State</div>
-                            <div class="field-value">{$delivState}</div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="field">
-                            <div class="field-label">Pincode</div>
-                            <div class="field-value">{$delivPin}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Shipment Details -->
-            <div class="section">
-                <div class="section-header">📦 Shipment Details</div>
-                <div class="section-body">
-                    <table class="table">
-                        <tr>
-                            <td><strong>Service Type</strong></td>
-                            <td class="text-right">{$service}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Weight</strong></td>
-                            <td class="text-right">{$weight} kg</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Pieces</strong></td>
-                            <td class="text-right">{$pieces}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Description</strong></td>
-                            <td class="text-right">{$description}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Declared Value</strong></td>
-                            <td class="text-right amount">₹ {$declaredValue}</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Pricing -->
-            <div class="section">
-                <div class="section-header">💰 Billing Information</div>
-                <div class="section-body">
-                    <table class="table">
-                        <tr>
-                            <td><strong>Base Price</strong></td>
-                            <td class="text-right">₹ {$basePrice}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Discount ({$discount})</strong></td>
-                            <td class="text-right">- ₹ {$discountAmt}</td>
-                        </tr>
-                        <tr class="total-row">
-                            <td><strong>Total Amount</strong></td>
-                            <td class="text-right amount">₹ {$finalPrice}</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Additional Info -->
-            <div class="section">
-                <div class="section-header">ℹ️ Booking Information</div>
-                <div class="section-body">
-                    <div class="row">
-                        <div class="field">
-                            <div class="field-label">Booking Date & Time</div>
-                            <div class="field-value">{$bookingDate}</div>
-                        </div>
-                        <div class="field">
-                            <div class="field-label">Estimated Delivery</div>
-                            <div class="field-value">{$eta}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Terms -->
-            <div style="background: #f9fafb; padding: 20px; margin-top: 30px; border-radius: 8px; font-size: 11px; color: #666; line-height: 1.6;">
-                <strong>Terms & Conditions:</strong>
-                <ul style="margin: 10px 0 0 20px;">
-                    <li>This is a binding receipt for the shipment. Please retain for your records.</li>
-                    <li>Goods are accepted at owner's risk unless insurance is specifically purchased.</li>
-                    <li>Careygo Logistics is not responsible for any delays due to unforeseen circumstances.</li>
-                    <li>For any queries or claims, contact support@careygo.in within 7 days of delivery.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer">
-            <p><strong>Careygo Logistics</strong> | Email: support@careygo.in | Phone: 63558 37347</p>
-            <p>© 2026 Careygo Logistics. All rights reserved.</p>
-            <p style="margin-top: 15px;">This document was generated on {$bookingDate}</p>
-        </div>
-    </div>
-
-    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
-</body>
-</html>
-HTML;
     }
 
     /**
@@ -647,6 +415,9 @@ HTML;
 
             if ($attachment) {
                 $mail->addStringAttachment($attachment['data'], $attachment['name'], 'base64', 'application/pdf');
+                foreach ($attachment['inline'] ?? [] as $cid => $path) {
+                    if (is_file($path)) $mail->addEmbeddedImage($path, $cid);
+                }
             }
 
             // Send
@@ -782,6 +553,7 @@ HTML;
             $body .= "Content-Disposition: attachment; filename=\"{$attachment['name']}\"\r\n";
             $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
             $body .= chunk_split(base64_encode($attachment['data'])) . "\r\n";
+            $body .= $this->inlineImageParts($attachment, $boundary);
             $body .= "--{$boundary}--";
         } else {
             $headers[] = 'Content-Type: text/html; charset=UTF-8';
@@ -824,6 +596,7 @@ HTML;
             $message .= "Content-Disposition: attachment; filename=\"{$attachment['name']}\"\r\n";
             $message .= "Content-Transfer-Encoding: base64\r\n\r\n";
             $message .= chunk_split(base64_encode($attachment['data'])) . "\r\n";
+            $message .= $this->inlineImageParts($attachment, $boundary);
             $message .= "--{$boundary}--";
         } else {
             $headers[] = "Content-Type: text/html; charset=UTF-8";
@@ -844,6 +617,18 @@ HTML;
     /**
      * Log email for debugging
      */
+    private function inlineImageParts(array $attachment, string $boundary): string
+    {
+        $parts = '';
+        foreach ($attachment['inline'] ?? [] as $cid => $path) {
+            if (!is_file($path)) continue;
+            $type = strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'png' ? 'image/png' : 'image/jpeg';
+            $parts .= "--{$boundary}\r\nContent-Type: {$type}\r\nContent-ID: <{$cid}>\r\nContent-Disposition: inline\r\nContent-Transfer-Encoding: base64\r\n\r\n";
+            $parts .= chunk_split(base64_encode(file_get_contents($path))) . "\r\n";
+        }
+        return $parts;
+    }
+
     private function logEmail(string $to, string $subject, string $body, string $method, bool $success, string $error = ''): void
     {
         $logDir = sys_get_temp_dir() . '/cgo_emails/';

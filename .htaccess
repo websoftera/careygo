@@ -33,6 +33,11 @@ RewriteEngine On
 # Deny direct access to sensitive directories
 RewriteRule ^(config|lib|database|database\/.*\.sql)(/|$) - [F,L]
 
+# Development and one-time maintenance scripts are not public endpoints.
+RewriteRule ^(setup(?:-production)?|diagnosis|debug-db|debug_tables|debug_shipment|view_logs|api_test|test_booking|test-pricing(?:-direct)?|test-production-constraints|check_pricing|dtdc_test|import_pricing)\.php$ - [F,L,NC]
+RewriteRule ^scratch(/|$) - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+
 # Clean blog URLs
 RewriteRule ^blog/?$ blog.php [L,QSA]
 RewriteRule ^blog/([A-Za-z0-9-]+)/?$ blog-detail.php?slug=$1 [L,QSA]

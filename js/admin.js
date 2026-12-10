@@ -53,7 +53,11 @@
         const icons = { success: 'bi-check-circle-fill', error: 'bi-x-circle-fill', warning: 'bi-exclamation-triangle-fill', default: 'bi-info-circle-fill' };
         const toast = document.createElement('div');
         toast.className = `admin-toast ${type}`;
-        toast.innerHTML = `<i class="bi ${icons[type] || icons.default}"></i> <span>${msg}</span>`;
+        const icon = document.createElement('i');
+        icon.className = `bi ${icons[type] || icons.default}`;
+        const message = document.createElement('span');
+        message.textContent = msg;
+        toast.append(icon, message);
         wrap.appendChild(toast);
         setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(8px)'; toast.style.transition = 'all 0.3s'; setTimeout(() => toast.remove(), 300); }, duration);
     };
