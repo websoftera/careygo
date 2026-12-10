@@ -741,7 +741,20 @@ $pdf->currencyCell(50, 5, (float)$shipment['final_price']);
     $pdf->Rect(10, 220, 190, 10, 'F');
     $pdf->SetXY(15, 222);
     $pdf->Cell(55, 6, 'www.careygo.in', 0, 0, 'L');
-    $pdf->Cell(120, 6, '63558 37347 | info@careygo.in', 0, 0, 'R');
+    $phoneText = '63558 37347';
+    $emailText = 'info@careygo.in';
+    $iconSize = 3.5;
+    $gap = 1.5;
+    $contactGap = 5;
+    $groupWidth = $iconSize * 2 + $gap * 2 + $contactGap + $pdf->GetStringWidth($phoneText) + $pdf->GetStringWidth($emailText);
+    $startX = 195 - $groupWidth;
+    $pdf->Image(__DIR__ . '/../assets/images/email-phone-white.png', $startX, 223.25, $iconSize, $iconSize);
+    $pdf->SetXY($startX + $iconSize + $gap, 222);
+    $pdf->Cell($pdf->GetStringWidth($phoneText), 6, $phoneText, 0, 0, 'L');
+    $mailX = $startX + $iconSize + $gap + $pdf->GetStringWidth($phoneText) + $contactGap;
+    $pdf->Image(__DIR__ . '/../assets/images/email-envelope-white.png', $mailX, 223.25, $iconSize, $iconSize);
+    $pdf->SetXY($mailX + $iconSize + $gap, 222);
+    $pdf->Cell($pdf->GetStringWidth($emailText), 6, $emailText, 0, 0, 'L');
 
     // Images Section (Outside the Border, Before T&C)
     $imgY = 232;

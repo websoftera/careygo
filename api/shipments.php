@@ -528,12 +528,7 @@ if ($method === 'POST') {
 
             $emailService = new EmailService();
 
-            // 1. Send booking confirmation to sender (customer)
-            if ($customer && $customer['email']) {
-                $emailService->sendSenderConfirmation($customer, $shipmentData);
-            }
-
-            // 2. Send AWB receipt to sender
+            // Send the AWB receipt to the sender.
             if ($customer && $customer['email']) {
                 $emailService->sendAWBReceipt($customer, $shipmentData);
             }

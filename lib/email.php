@@ -79,7 +79,10 @@ class EmailService
             'data' => $pdfContent,
             'inline' => [
                 'careygo-logo' => __DIR__ . '/../assets/images/Main-Careygo-logo-blue.png',
-                'careygo-banner' => __DIR__ . '/../assets/images/Main-banner-1.jpg',
+                'careygo-phone-white' => __DIR__ . '/../assets/images/email-phone-white.png',
+                'careygo-envelope-white' => __DIR__ . '/../assets/images/email-envelope-white.png',
+                'careygo-phone-blue' => __DIR__ . '/../assets/images/email-phone-blue.png',
+                'careygo-envelope-blue' => __DIR__ . '/../assets/images/email-envelope-blue.png',
             ],
         ];
 
