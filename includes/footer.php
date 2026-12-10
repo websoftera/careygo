@@ -687,6 +687,15 @@
         });
     </script>
 
+    <script>
+        // Discourage casual saving of public images without blocking text or forms.
+        document.addEventListener('contextmenu', function (event) {
+            if (event.target instanceof Element && event.target.closest('img')) event.preventDefault();
+        });
+        document.addEventListener('dragstart', function (event) {
+            if (event.target instanceof Element && event.target.closest('img')) event.preventDefault();
+        });
+    </script>
 </body>
 
 </html>

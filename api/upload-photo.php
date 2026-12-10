@@ -58,6 +58,12 @@ if (!in_array($mimeType, $allowed, true)) {
     json_response(['success' => false, 'message' => 'Only JPEG, PNG, GIF, or WebP images are allowed.'], 422);
 }
 
+// Reject files that advertise an image MIME type but are not readable images.
+$imageInfo = @getimagesize($file['tmp_name']);
+if ($imageInfo === false || ($imageInfo['mime'] ?? '') !== $mimeType) {
+    json_response(['success' => false, 'message' => 'Invalid image file.'], 422);
+}
+
 // Create upload directory
 $uploadDir = __DIR__ . '/../uploads/booking-photos/';
 if (!is_dir($uploadDir)) {
@@ -65,7 +71,8 @@ if (!is_dir($uploadDir)) {
 }
 
 // Generate unique filename
-$ext      = pathinfo($file['name'], PATHINFO_EXTENSION) ?: 'jpg';
+$extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
+$ext      = $extensions[$mimeType];
 $fileName = 'booking_' . $type . '_' . $user['sub'] . '_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . strtolower($ext);
 $destPath = $uploadDir . $fileName;
 

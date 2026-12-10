@@ -55,6 +55,11 @@ function auth_user(): ?array
     try {
         $payload = JWT::decode($token, JWT_SECRET, JWT_ALGO);
 
+        if (empty($payload['jti']) || empty($payload['sub']) || empty($payload['exp']) ||
+            ($payload['iss'] ?? null) !== JWT_ISSUER || !in_array($payload['role'] ?? '', ['admin', 'customer'], true)) {
+            return null;
+        }
+
         // Check blacklist
         global $pdo;
         if (isset($pdo)) {
@@ -63,6 +68,16 @@ function auth_user(): ?array
             if ($stmt->fetch()) {
                 return null; // revoked
             }
+
+            // Privileges must reflect the current account, not an old token.
+            $stmt = $pdo->prepare('SELECT role, status FROM users WHERE id = ? LIMIT 1');
+            $stmt->execute([(int) $payload['sub']]);
+            $account = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$account || $account['role'] !== $payload['role'] ||
+                ($account['role'] === 'admin' && $account['status'] !== 'approved')) {
+                return null;
+            }
+            $payload['status'] = $account['status'];
         }
 
         return $payload;

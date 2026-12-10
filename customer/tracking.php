@@ -131,9 +131,10 @@ function renderTracking(data) {
     if (events.length === 0) {
         html = '<div class="no-events"><i class="bi bi-inbox"></i><p>No tracking updates yet</p></div>';
     } else {
-        for (let i = 0; i < events.length; i++) {
-            const e = events[i];
-            const isCompleted = i > 0;
+        const timelineEvents = [...events].sort((a, b) => String(a.event_time || '').localeCompare(String(b.event_time || '')));
+        for (let i = 0; i < timelineEvents.length; i++) {
+            const e = timelineEvents[i];
+            const isCompleted = i < timelineEvents.length - 1;
             const dtdcLabel = e.source === 'dtdc' ? '<span class="dtdc-badge">DTDC</span>' : '';
             html += `
             <div class="timeline-item ${isCompleted ? 'completed' : ''}">
