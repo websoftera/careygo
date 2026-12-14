@@ -547,16 +547,20 @@ HTML;
 
         if ($attachment) {
             $headers[] = 'Content-Type: multipart/mixed; boundary="' . $boundary . '"';
+            $related = $boundary . '_related';
             $body = "--{$boundary}\r\n";
+            $body .= "Content-Type: multipart/related; boundary=\"{$related}\"\r\n\r\n";
+            $body .= "--{$related}\r\n";
             $body .= "Content-Type: text/html; charset=UTF-8\r\n";
             $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
             $body .= chunk_split(base64_encode($htmlBody)) . "\r\n";
+            $body .= $this->inlineImageParts($attachment, $related);
+            $body .= "--{$related}--\r\n";
             $body .= "--{$boundary}\r\n";
             $body .= "Content-Type: application/pdf; name=\"{$attachment['name']}\"\r\n";
             $body .= "Content-Disposition: attachment; filename=\"{$attachment['name']}\"\r\n";
             $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
             $body .= chunk_split(base64_encode($attachment['data'])) . "\r\n";
-            $body .= $this->inlineImageParts($attachment, $boundary);
             $body .= "--{$boundary}--";
         } else {
             $headers[] = 'Content-Type: text/html; charset=UTF-8';
@@ -590,16 +594,20 @@ HTML;
 
         if ($attachment) {
             $headers[] = "Content-Type: multipart/mixed; boundary=\"{$boundary}\"";
+            $related = $boundary . '_related';
             $message = "--{$boundary}\r\n";
+            $message .= "Content-Type: multipart/related; boundary=\"{$related}\"\r\n\r\n";
+            $message .= "--{$related}\r\n";
             $message .= "Content-Type: text/html; charset=UTF-8\r\n";
             $message .= "Content-Transfer-Encoding: base64\r\n\r\n";
             $message .= chunk_split(base64_encode($htmlBody)) . "\r\n";
+            $message .= $this->inlineImageParts($attachment, $related);
+            $message .= "--{$related}--\r\n";
             $message .= "--{$boundary}\r\n";
             $message .= "Content-Type: application/pdf; name=\"{$attachment['name']}\"\r\n";
             $message .= "Content-Disposition: attachment; filename=\"{$attachment['name']}\"\r\n";
             $message .= "Content-Transfer-Encoding: base64\r\n\r\n";
             $message .= chunk_split(base64_encode($attachment['data'])) . "\r\n";
-            $message .= $this->inlineImageParts($attachment, $boundary);
             $message .= "--{$boundary}--";
         } else {
             $headers[] = "Content-Type: text/html; charset=UTF-8";
