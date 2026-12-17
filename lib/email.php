@@ -53,7 +53,7 @@ class EmailService
             return false; // Can't send without receiver email
         }
 
-        $subject = "📦 Incoming Courier - {$customer['full_name']} has sent you a package";
+        $subject = "📦 Incoming Courier - {$shipment['tracking_no']}";
         $body    = $this->buildReceiverEmail($receiver, $shipment, $customer);
 
         return $this->send($to, $receiver['name'], $subject, $body);
@@ -257,7 +257,7 @@ HTML;
         <div class="header">
             <div class="package-icon">📦</div>
             <h1>Incoming Courier!</h1>
-            <p>{$senderName} has sent you a package</p>
+            <p>Shipment notification</p>
         </div>
 
         <div class="content">
@@ -465,8 +465,9 @@ HTML;
 
         stream_set_timeout($socket, 30);
         $error = '';
+        $stage = 'greeting';
 
-        $expect = function (array $codes) use ($socket, &$error): bool {
+        $expect = function (array $codes) use ($socket, &$error, &$stage): bool {
             $response = '';
             while (($line = fgets($socket, 515)) !== false) {
                 $response .= $line;
@@ -476,42 +477,61 @@ HTML;
             }
             $code = substr($response, 0, 3);
             if (!in_array($code, $codes, true)) {
-                $error = trim($response);
+                $error = 'SMTP ' . $stage . ': ' . (trim($response) ?: 'connection closed or timed out');
                 return false;
             }
             return true;
         };
 
-        $sendCommand = function (string $command, array $codes) use ($socket, $expect): bool {
-            fwrite($socket, $command . "\r\n");
+        $sendCommand = function (string $command, array $codes, string $label = 'command') use ($socket, $expect, &$stage): bool {
+            $stage = $label;
+            @fwrite($socket, $command . "\r\n");
             return $expect($codes);
         };
 
         $message = $this->buildSmtpMessage($to, $toName, $subject, $htmlBody, $attachment);
 
         $ok = $expect(['220'])
-            && $sendCommand('EHLO ' . ($_SERVER['SERVER_NAME'] ?? 'localhost'), ['250']);
+            && $sendCommand('EHLO ' . ($_SERVER['SERVER_NAME'] ?? 'localhost'), ['250'], 'EHLO');
 
         if ($ok && $secure === 'tls') {
-            $ok = $sendCommand('STARTTLS', ['220'])
+            $ok = $sendCommand('STARTTLS', ['220'], 'STARTTLS')
                 && stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)
-                && $sendCommand('EHLO ' . ($_SERVER['SERVER_NAME'] ?? 'localhost'), ['250']);
+                && $sendCommand('EHLO ' . ($_SERVER['SERVER_NAME'] ?? 'localhost'), ['250'], 'EHLO after TLS');
         }
 
         $ok = $ok
-            && $sendCommand('AUTH LOGIN', ['334'])
-            && $sendCommand(base64_encode($username), ['334'])
-            && $sendCommand(base64_encode($password), ['235'])
-            && $sendCommand('MAIL FROM:<' . $from . '>', ['250'])
-            && $sendCommand('RCPT TO:<' . $to . '>', ['250', '251'])
-            && $sendCommand('DATA', ['354']);
+            && $sendCommand('AUTH LOGIN', ['334'], 'authentication')
+            && $sendCommand(base64_encode($username), ['334'], 'authentication username')
+            && $sendCommand(base64_encode($password), ['235'], 'authentication password')
+            && $sendCommand('MAIL FROM:<' . $from . '>', ['250'], 'MAIL FROM')
+            && $sendCommand('RCPT TO:<' . $to . '>', ['250', '251'], 'RCPT TO')
+            && $sendCommand('DATA', ['354'], 'DATA');
 
         if ($ok) {
-            fwrite($socket, $this->dotStuff($message) . "\r\n.\r\n");
-            $ok = $expect(['250']);
+            // TLS sockets can accept only part of a large message per write.
+            $payload = $this->dotStuff($message) . "\r\n.\r\n";
+            $offset = 0;
+            $length = strlen($payload);
+            while ($offset < $length) {
+                $written = @fwrite($socket, substr($payload, $offset, 16384));
+                if ($written === false || $written === 0) {
+                    $error = 'SMTP connection closed while sending the message.';
+                    $ok = false;
+                    break;
+                }
+                $offset += $written;
+            }
+            if ($ok) {
+                $stage = 'message acknowledgement';
+                $ok = $expect(['250']);
+                if (!$ok && $error === '') {
+                    $error = 'No SMTP acknowledgement received after sending the message.';
+                }
+            }
         }
 
-        $sendCommand('QUIT', ['221']);
+        if ($ok) $sendCommand('QUIT', ['221'], 'QUIT');
         fclose($socket);
 
         $this->logEmail($to, $subject, $htmlBody, 'Native-SMTP', $ok, $ok ? '' : $error);

@@ -1316,6 +1316,8 @@
         .then(r => r.json())
         .then(data => {
             if (data.success) {
+                isClearing = true;
+                clearInterval(autoSaveInterval);
                 clearDraft();
                 goToStep(7);
                 const trackEl = document.getElementById('final_tracking_no');

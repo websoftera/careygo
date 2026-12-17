@@ -61,6 +61,15 @@ class ReceiptPDF extends FPDF
         $this->cMargin = $oldMargin;
     }
 
+    function fittedValueCell($w, $h, $text)
+    {
+        $width = $this->GetStringWidth($text);
+        $scale = $width > $w && $width > 0 ? 100 * $w / $width : 100;
+        $this->_out(sprintf('BT %.2F Tz ET', $scale));
+        $this->valueCell($w, $h, $text);
+        $this->_out('BT 100 Tz ET');
+    }
+
     function currencyCell($w, $h, $amount, $border = 0, $align = 'L', $decimals = 0)
     {
         $x = $this->GetX();
@@ -377,7 +386,7 @@ function generateReceiptPDF($shipment)
     // ----------- BOX 1 (Pickup) -----------
     $y = 42;
     $x = 12;
-    $lineH = 6;
+    $lineH = 5;
     $labelFont = 7.5;
     $valueFont = 7.5;
     $smallFont = 7.5;
@@ -387,14 +396,14 @@ function generateReceiptPDF($shipment)
     $pdf->SetFont('Arial', '', $labelFont);
     $pdf->Cell(42, 5, "Sender's [Consigner] Name:");
     $pdf->SetFont('Arial', 'B', $valueFont);
-    receipt_value_cell($pdf, 50, 5, htmlspecialchars(substr(receipt_upper($shipment['pickup_name']),0,28)));
+    $pdf->fittedValueCell(50, 5, receipt_upper($shipment['pickup_name']));
 
     // Company Name
     $pdf->SetXY($x, $y+=$lineH);
     $pdf->SetFont('Arial', '', $labelFont);
     $pdf->Cell(25, 5, "Company Name:");
     $pdf->SetFont('Arial', 'B', $valueFont);
-    receipt_value_cell($pdf, 67, 5, htmlspecialchars(substr(receipt_upper($shipment['pickup_company_name'] ?? ''),0,35)));
+    $pdf->fittedValueCell(67, 5, receipt_upper($shipment['pickup_company_name'] ?? ''));
 
     // Phone
     $pdf->SetXY($x, $y+=$lineH);
@@ -403,10 +412,11 @@ function generateReceiptPDF($shipment)
     $pdf->SetFont('Arial', 'B', $valueFont);
     receipt_value_cell($pdf, 35, 5, htmlspecialchars($shipment['pickup_phone']));
 
+    $pdf->SetXY($x, $y += $lineH);
     $pdf->SetFont('Arial', '', $labelFont);
     $pdf->Cell(12, 5, "Email:");
     $pdf->SetFont('Arial', '', $smallFont);
-    receipt_value_cell($pdf, 32, 5, htmlspecialchars(substr($shipment['pickup_email'] ?? $shipment['customer_email'] ?? '', 0, 24)));
+    $pdf->fittedValueCell(80, 5, $shipment['pickup_email'] ?? $shipment['customer_email'] ?? '');
 
     // Address
     $pdf->SetXY($x, $y+=$lineH);
@@ -468,14 +478,14 @@ function generateReceiptPDF($shipment)
     $pdf->SetFont('Arial', '', $labelFont);
     $pdf->Cell(45, 5, "Recipient's [Consignee] Name:");
     $pdf->SetFont('Arial', 'B', $valueFont);
-    receipt_value_cell($pdf, 46, 5, htmlspecialchars(substr(receipt_upper($shipment['delivery_name']),0,25)));
+    $pdf->fittedValueCell(46, 5, receipt_upper($shipment['delivery_name']));
 
     // Company Name
     $pdf->SetXY($x, $y+=$lineH);
     $pdf->SetFont('Arial', '', $labelFont);
     $pdf->Cell(25, 5, "Company Name:");
     $pdf->SetFont('Arial', 'B', $valueFont);
-    receipt_value_cell($pdf, 66, 5, htmlspecialchars(substr(receipt_upper($shipment['delivery_company_name'] ?? ''),0,35)));
+    $pdf->fittedValueCell(66, 5, receipt_upper($shipment['delivery_company_name'] ?? ''));
 
     // Phone
     $pdf->SetXY($x, $y+=$lineH);
@@ -484,10 +494,11 @@ function generateReceiptPDF($shipment)
     $pdf->SetFont('Arial', 'B', $valueFont);
     receipt_value_cell($pdf, 35, 5, htmlspecialchars($shipment['delivery_phone']));
 
+    $pdf->SetXY($x, $y += $lineH);
     $pdf->SetFont('Arial', '', $labelFont);
     $pdf->Cell(12, 5, "Email:");
     $pdf->SetFont('Arial', '', $smallFont);
-    receipt_value_cell($pdf, 32, 5, htmlspecialchars(substr($shipment['delivery_email'] ?? '', 0, 24)));
+    $pdf->fittedValueCell(79, 5, $shipment['delivery_email'] ?? '');
 
     // Address
     $pdf->SetXY($x, $y+=$lineH);
